@@ -1,7 +1,1 @@
-{
-  "name": "etri-study1-cue-testbed",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": { "dev": "node dev-server.mjs", "test": "node --test *.test.mjs" }
-}
+{"name":"etri-study2-walking-mock","private":true,"type":"module","scripts":{"test":"node --test model.test.mjs"}}

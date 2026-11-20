@@ -4,51 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Study 1 · Cue test bed</title>
+  <title>Study 2 · Walking cue test bed</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="assets/icons/shuffle.svg" type="image/svg+xml">
 </head>
 <body>
-  <main class="testbed" aria-label="Study 1 auditory cue test bed">
-    <section class="viewport" id="viewport" aria-label="Scene viewport">
-      <div class="scene-view primary" id="povView">
-        <canvas id="pov" role="img" aria-label="First-person view"></canvas>
-        <button class="swap-view" aria-label="Make first-person view the main view" title="Swap views" hidden></button>
-      </div>
-      <div class="scene-view inset" id="radarView">
-        <canvas id="radar" role="img" aria-label="Radar, each ring is half a metre"></canvas>
-        <button class="swap-view" aria-label="Make radar the main view" title="Swap views"></button>
-      </div>
-      <div class="visibility-shade" aria-hidden="true"></div>
-      <canvas id="responses" aria-label="Object response area: click a direction, then a distance" hidden></canvas>
-      <div id="trialHud" class="trial-hud" hidden><strong id="trialTitle"></strong><span id="trialHint"></span></div>
-      <section id="learningPanel" class="learning-panel" aria-label="Learning and practice" hidden>
-        <h2 id="learningTitle"></h2><p id="learningText"></p>
-        <div id="referenceDistances" class="reference-distances"></div>
-        <div class="learning-actions"><button id="learningNext" type="button">Check learning</button><button id="skipLearning" type="button">Skip to trials</button></div>
-      </section>
-      <div id="trialActions" class="trial-actions" hidden><button id="undo" type="button">undo</button><button id="finish" type="button">submit</button></div>
-      <button class="icon-button shuffle" id="shuffle" aria-label="Shuffle properties and objects, reset view" title="Shuffle everything and face forward">
-        <img src="assets/icons/shuffle.svg" alt="" draggable="false">
-      </button>
-      <button class="icon-button sound" id="sound" aria-label="Enable sound" title="Enable sound" aria-keyshortcuts="Space">
-        <img src="assets/icons/volume-high.svg" alt="" draggable="false">
-      </button>
-      <button class="icon-button visibility" id="visibility" type="button" aria-label="Enable low visibility" aria-pressed="false" title="Enable low visibility">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <path d="M32 6a19 19 0 0 0-11.7 34c2.3 1.8 3.7 4.4 3.7 7v1h16v-1c0-2.6 1.4-5.2 3.7-7A19 19 0 0 0 32 6Zm-8 47h16M27 59h10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
+  <main class="testbed">
+    <header class="topline"><div><strong>Study 2</strong><span>Walking cue test bed</span></div></header>
+    <section class="viewport" id="viewport" aria-label="Study 2 walking scene">
+      <div id="povView" class="scene-view primary"><canvas id="pov" aria-label="First person view"></canvas><button class="swap-view" data-view="pov" aria-label="Show first person view full size" hidden></button></div>
+      <div id="radarView" class="scene-view inset"><canvas id="radar" aria-label="Overhead scene map"></canvas><button class="swap-view" data-view="radar" aria-label="Show overhead map full size"></button></div>
+      <div class="visibility-shade" id="shade" aria-hidden="true"></div>
+      <div class="hud"><span id="modeName">Proximity warning</span><span id="sceneInfo">Walk 1/24 · Scored · A → B</span></div>
+      <div id="cueCard" class="cue-card"><span class="cue-dot"></span><div><strong id="cueTitle">Ready</strong><small id="cueDetail">Press Start audio, then walk with W/A/S/D</small></div></div>
+      <div class="view-hint" id="viewHint">Click the map to enlarge it</div>
+      <div id="goalReached" class="goal-reached" hidden>Destination reached<br><small>Turn around here, then select Next walk</small></div>
     </section>
-    <nav class="properties" aria-label="Study properties">
-      <button id="cue" aria-label="Cue: verbal. Click to change">verbal</button>
-      <button id="trigger" aria-label="Trigger: automatic. Click to change">automatic</button>
-      <button id="count" aria-label="Objects: 2. Click to change">2 objects</button>
-      <button id="schedule" aria-label="Playback: sequential. Click to change">sequential</button>
+    <section class="walk-strip" aria-label="Thirty-walk preview">
+      <div class="walk-strip-main"><strong id="trialDetail">1 of 24 scored · A → B · 3 static</strong><div class="walk-strip-sub">Ten separate tutorial walks, then 24 scored walks · two fixed ends · three cylinders per scored walk</div></div>
+      <div class="walk-strip-actions"><label for="participant">Preview participant</label><select id="participant" aria-label="Preview participant"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select><button id="prevTrial" type="button">← Previous</button><button id="nextTrial" type="button">Next walk →</button></div>
+      <div class="walk-progress"><span id="trialProgress"></span></div>
+    </section>
+    <div class="toolbar">
+      <div class="toolbar-group"><button id="startAudio" class="primary-action" type="button">Start audio</button><button id="goalCue" type="button">Destination sound · hold G</button><button id="reset" type="button">Reset walk</button></div>
+      <div class="toolbar-group"><button id="motion" type="button" aria-pressed="false">Scene: 3 static</button><button id="visibility" type="button" aria-pressed="false">Low visibility: off</button></div>
+    </div>
+    <div class="motion-preview"><button id="playMotion" type="button" aria-pressed="false">Play obstacle motion</button><label for="motionTime">Motion phase <output id="motionTimeValue">0.0 s</output></label><input id="motionTime" type="range" min="0" max="8.98" step="0.05" value="0" aria-label="Scrub obstacle motion through one cycle"><span>The orange track shows the mover's 1 m outward and return path.</span></div>
+    <nav class="mechanisms" aria-label="Assistance mechanism">
+      <button id="warning" class="active" aria-pressed="true" type="button"><span>01</span> Proximity warning</button>
+      <button id="chime" aria-pressed="false" type="button"><span>02</span> Object chime</button>
+      <button id="clock" aria-pressed="false" type="button"><span>03</span> Clock guidance</button>
     </nav>
+    <div class="explain"><p id="modeExplain">Nearby cylinders make spatial taps. The interval shortens as surface distance shrinks; you choose the route.</p><p>Map and controls are for developer preview · Manual cue/scene buttons override the scheduled walk · W / S walk · A / D sidestep · Q / E turn · Space audio · G requests the destination sound, hold to repeat</p></div>
+    <section class="schedule-inspector" aria-label="Planned walks for this participant"><div class="schedule-head"><div><h2>Planned walks</h2><p>All 24 scored scenes for the selected participant. Click any row to load it above. The ten tutorial walks are separate and unscored.</p></div><span id="scheduleCounts"></span></div><div class="schedule-body"><div id="scheduleRows" class="schedule-rows"></div><div class="schedule-selected"><h3 id="scheduleSelectedTitle">Walk 1</h3><div id="scheduleSelectedMap"></div><p id="scheduleSelectedMeta"></p><p class="schedule-note">Blue dashed line: candidate route from the start at the displayed motion phase. The Quest replans while the person walks; this is not a fixed participant path. Orange segment: the cylinder's complete programmed travel.</p></div></div></section>
   </main>
-  <footer class="hints"><span>Q / E turn</span><span id="playHint">Space plays / pauses</span><span id="swapHint">Click inset to swap</span><span id="rangeHint">Each ring = 0.5 m</span><span id="modeHint">Type TEST / STOP to switch modes</span></footer>
-  <p id="status" class="sr-only" role="status" aria-live="polite">Click the speaker to enable sound. Headphones recommended.</p>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
   <script type="module" src="app.mjs"></script>
 </body>
 </html>
