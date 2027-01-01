@@ -119,7 +119,7 @@ test('ModuFold opens a details panel with its figure, abstract and links', async
   assert.match(entry, /hidden=\{!showModuFold\}/);
   assert.match(entry, /src=\{modufoldImage\}/);
   assert.match(entry, /Designing origamic architecture requires coordinating a three-dimensional form/);
-  assert.match(entry, /href="\/modufold\/"/);
+  assert.equal(entry.match(/href="\/modufold\/" target="_blank"/g)?.length, 2, 'the figure and [try it] open a new tab');
   assert.match(entry, /href="https:\/\/github\.com\/leeguhn\/modufold"/);
   assert.match(entry, /href="https:\/\/dl\.acm\.org\/doi\/full\/10\.1145\/3828643\.3858022"/);
 });

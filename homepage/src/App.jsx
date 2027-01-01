@@ -90,7 +90,7 @@ function App() {
               ModuFold
             </h2>
 
-            <a href="/modufold/">
+            <a href="/modufold/" target="_blank" rel="noopener">
               <img
                 src={modufoldImage}
                 width="1760"
@@ -100,7 +100,7 @@ function App() {
             </a>
 
             <p className="detail-links">
-              <a href="/modufold/">[try it]</a>{' '}
+              <a href="/modufold/" target="_blank" rel="noopener">[try it]</a>{' '}
               <a href="https://github.com/leeguhn/modufold">[github]</a>{' '}
               <a href="https://dl.acm.org/doi/full/10.1145/3828643.3858022">[paper]</a>
             </p>
