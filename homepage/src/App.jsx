@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import './App.css';
+import DetailArrow from './DetailArrow.jsx';
 import modufoldImage from './assets/modufold.png';
 
 const MODUFOLD_HASH = '#modufold';
@@ -8,6 +9,9 @@ function App() {
   const [showModuFold, setShowModuFold] = useState(
     () => window.location.hash === MODUFOLD_HASH,
   );
+
+  const selectedRef = useRef(null);
+  const headingRef = useRef(null);
 
   // Keep the address in step so the open panel can be shared as a link.
   const toggleModuFold = () => {
@@ -61,6 +65,7 @@ function App() {
         <h2 id="publications-heading">Publications</h2>
 
         <button
+          ref={selectedRef}
           type="button"
           className="publication-toggle"
           aria-expanded={showModuFold}
@@ -81,7 +86,9 @@ function App() {
 
         <div id="modufold-detail" className="detail" hidden={!showModuFold}>
           <section className="detail-content" aria-labelledby="modufold-heading">
-            <h2 id="modufold-heading">ModuFold</h2>
+            <h2 id="modufold-heading" ref={headingRef}>
+              ModuFold
+            </h2>
 
             <a href="/modufold/">
               <img
@@ -115,6 +122,11 @@ function App() {
             </p>
           </section>
         </div>
+
+        {/* After the panel: it measures the heading as soon as it mounts. */}
+        {showModuFold && (
+          <DetailArrow sourceRef={selectedRef} targetRef={headingRef} />
+        )}
 
         <p className="publication">
           <strong>

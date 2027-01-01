@@ -132,3 +132,9 @@ test('the ModuFold editor is deployed at /modufold/', async () => {
   assert.doesNotMatch(page, /(?:src|href)="\//, 'assets must stay relative to /modufold/');
   assert.match(workflow, /cp -R modufold homepage\/dist\/modufold/);
 });
+
+test('the selected publication is outlined and joined to its details by an arrow', () => {
+  assert.match(app, /\{showModuFold && \(\s*<DetailArrow sourceRef=\{selectedRef\} targetRef=\{headingRef\} \/>/);
+  assert.ok(app.indexOf('<DetailArrow') > app.indexOf('ref={headingRef}'), 'a direct link to #modufold needs the heading first');
+  assert.match(appCss, /\.publication-toggle\[aria-expanded='true'\]\s*\{[^}]*border-color:\s*#000/);
+});
