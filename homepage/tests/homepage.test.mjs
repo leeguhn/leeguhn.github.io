@@ -80,8 +80,8 @@ test('publication links label only the paper references', () => {
 
   assert.doesNotMatch(visibleText, /<a[^>]*>\s*Ambient Witness:/);
   assert.doesNotMatch(visibleText, /<a[^>]*>\s*Passthrough Interpretive Assistant:/);
-  assert.match(visibleText, /\(CHI 2026 Early Abstracts\).*?<a href="https:\/\/dl\.acm\.org\/doi\/10\.1145\/3772363\.3798859">\s*\[paper\]\s*<\/a>/);
-  assert.match(visibleText, /\(HCI Korea 2026\).*?<a href="https:\/\/make\.kaist\.ac\.kr\/files\/2026\/LeeG_Bias_KHCI26\.pdf">\s*\[paper\]\s*<\/a>/);
+  assert.match(visibleText, /\(CHI 2026 Early Abstracts\).*?<a href="https:\/\/dl\.acm\.org\/doi\/10\.1145\/3772363\.3798859" target="_blank" rel="noopener">\s*\[paper\]\s*<\/a>/);
+  assert.match(visibleText, /\(HCI Korea 2026\).*?<a href="https:\/\/make\.kaist\.ac\.kr\/files\/2026\/LeeG_Bias_KHCI26\.pdf" target="_blank" rel="noopener">\s*\[paper\]\s*<\/a>/);
 });
 
 test('each publication displays its authors in the approved order', () => {
@@ -140,4 +140,10 @@ test('the selected publication is outlined and joined to its details by an arrow
   assert.match(app, /<DetailArrow part="tail"/);
   assert.ok(app.indexOf('<DetailArrow') > app.indexOf('ref={headingRef}'), 'a direct link to #modufold needs the heading first');
   assert.match(appCss, /\.publication-toggle\[aria-expanded='true'\]\s*\{[^}]*border-color:\s*#000/);
+});
+
+test('links that leave the homepage open in a new tab', () => {
+  const links = app.match(/<a\s[^>]*href="(?:https:|\/)[^>]*>/g) ?? [];
+  assert.equal(links.length, 6);
+  for (const link of links) assert.match(link, /target="_blank" rel="noopener"/);
 });

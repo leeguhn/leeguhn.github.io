@@ -101,8 +101,8 @@ function App() {
 
             <p className="detail-links">
               <a href="/modufold/" target="_blank" rel="noopener">[try it]</a>{' '}
-              <a href="https://github.com/leeguhn/modufold">[github]</a>{' '}
-              <a href="https://dl.acm.org/doi/full/10.1145/3828643.3858022">[paper]</a>
+              <a href="https://github.com/leeguhn/modufold" target="_blank" rel="noopener">[github]</a>{' '}
+              <a href="https://dl.acm.org/doi/full/10.1145/3828643.3858022" target="_blank" rel="noopener">[paper]</a>
             </p>
 
             <p>
@@ -163,7 +163,7 @@ function App() {
             Net in Domestic and Workplace Conflicts
           </strong>{' '}
           (CHI 2026 Early Abstracts){' '}
-          <a href="https://dl.acm.org/doi/10.1145/3772363.3798859">
+          <a href="https://dl.acm.org/doi/10.1145/3772363.3798859" target="_blank" rel="noopener">
             [paper]
           </a>
         </p>
@@ -178,7 +178,7 @@ function App() {
             in eXtended Reality with AI
           </strong>{' '}
           (HCI Korea 2026){' '}
-          <a href="https://make.kaist.ac.kr/files/2026/LeeG_Bias_KHCI26.pdf">
+          <a href="https://make.kaist.ac.kr/files/2026/LeeG_Bias_KHCI26.pdf" target="_blank" rel="noopener">
             [paper]
           </a>
         </p>
