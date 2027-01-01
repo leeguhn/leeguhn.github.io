@@ -44,6 +44,9 @@ jobs:
       - name: Add static Kirigami Engine Lab
         run: cp -R kirigami homepage/dist/kirigami
 
+      - name: Add static ModuFold editor
+        run: cp -R modufold homepage/dist/modufold
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
       

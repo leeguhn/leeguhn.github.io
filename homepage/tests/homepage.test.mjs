@@ -109,3 +109,26 @@ test('each publication displays its authors in the approved order', () => {
   );
   assert.equal((app.match(/className="publication-authors"/g) || []).length, 5);
 });
+
+test('ModuFold opens a details panel with its figure, abstract and links', async () => {
+  const start = app.indexOf('className="publication-toggle"');
+  const entry = app.slice(start, app.indexOf('AdapTest:')).replace(/\s+/g, ' ');
+
+  assert.ok(start > 0);
+  assert.match(entry, /aria-expanded=\{showModuFold\}/);
+  assert.match(entry, /hidden=\{!showModuFold\}/);
+  assert.match(entry, /src=\{modufoldImage\}/);
+  assert.match(entry, /Designing origamic architecture requires coordinating a three-dimensional form/);
+  assert.match(entry, /href="\/modufold\/"/);
+  assert.match(entry, /href="https:\/\/github\.com\/leeguhn\/modufold"/);
+  assert.match(entry, /href="https:\/\/dl\.acm\.org\/doi\/full\/10\.1145\/3828643\.3858022"/);
+});
+
+test('the ModuFold editor is deployed at /modufold/', async () => {
+  const page = await readFile(new URL('../../modufold/index.html', import.meta.url), 'utf8');
+  const workflow = await readFile(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+
+  assert.match(page, /<title>ModuFold<\/title>/);
+  assert.doesNotMatch(page, /(?:src|href)="\//, 'assets must stay relative to /modufold/');
+  assert.match(workflow, /cp -R modufold homepage\/dist\/modufold/);
+});

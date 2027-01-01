@@ -67,3 +67,67 @@
     margin-top: 48px;
   }
 }
+
+.publication-toggle {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.publication-toggle span.publication,
+.publication-toggle span.publication-authors {
+  display: block;
+}
+
+.toggle-label {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.detail {
+  margin: 8px 0 40px;
+}
+
+.detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.profile .detail-links {
+  margin: 16px 0 12px;
+}
+
+/* Wide screens: the details open in the empty space on the right. */
+@media (min-width: 1000px) {
+  .profile {
+    --column: min(624px, calc(50vw - 72px));
+    position: relative;
+    max-width: 1440px;
+  }
+
+  .profile > * {
+    max-width: var(--column);
+  }
+
+  .detail {
+    position: absolute;
+    top: 64px;
+    right: 48px;
+    bottom: 80px;
+    left: calc(var(--column) + 120px);
+    margin: 0;
+  }
+
+  .detail-content {
+    position: sticky;
+    top: 64px;
+  }
+}

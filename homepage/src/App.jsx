@@ -1,6 +1,25 @@
+import { useState } from 'react';
 import './App.css';
+import modufoldImage from './assets/modufold.png';
+
+const MODUFOLD_HASH = '#modufold';
 
 function App() {
+  const [showModuFold, setShowModuFold] = useState(
+    () => window.location.hash === MODUFOLD_HASH,
+  );
+
+  // Keep the address in step so the open panel can be shared as a link.
+  const toggleModuFold = () => {
+    const { pathname, search } = window.location;
+    window.history.replaceState(
+      null,
+      '',
+      pathname + search + (showModuFold ? '' : MODUFOLD_HASH),
+    );
+    setShowModuFold(!showModuFold);
+  };
+
   return (
     <main className="profile">
       <h1>Guhn Lee</h1>
@@ -41,14 +60,61 @@ function App() {
       <section className="publications" aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications</h2>
 
-        <p className="publication">
-          <strong>ModuFold: Semantic Authoring of Origamic Architecture</strong>{' '}
-          (ACM SCF 2026 Demo)
-        </p>
+        <button
+          type="button"
+          className="publication-toggle"
+          aria-expanded={showModuFold}
+          aria-controls="modufold-detail"
+          onClick={toggleModuFold}
+        >
+          <span className="publication">
+            <strong>ModuFold: Semantic Authoring of Origamic Architecture</strong>{' '}
+            (ACM SCF 2026 Demo){' '}
+            <span className="toggle-label">
+              {showModuFold ? '[close]' : '[details]'}
+            </span>
+          </span>
+          <span className="publication-authors">
+            Guhn Lee*, Jaewon You*, Haeri Kim, Andrea Bianchi
+          </span>
+        </button>
 
-        <p className="publication-authors">
-          Guhn Lee*, Jaewon You*, Haeri Kim, Andrea Bianchi
-        </p>
+        <div id="modufold-detail" className="detail" hidden={!showModuFold}>
+          <section className="detail-content" aria-labelledby="modufold-heading">
+            <h2 id="modufold-heading">ModuFold</h2>
+
+            <a href="/modufold/">
+              <img
+                src={modufoldImage}
+                width="1760"
+                height="588"
+                alt="A house in ModuFold as a 3D model, as folded paper, and as a flat cut-and-fold template"
+              />
+            </a>
+
+            <p className="detail-links">
+              <a href="/modufold/">[try it]</a>{' '}
+              <a href="https://github.com/leeguhn/modufold">[github]</a>{' '}
+              <a href="https://dl.acm.org/doi/full/10.1145/3828643.3858022">[paper]</a>
+            </p>
+
+            <p>
+              Designing origamic architecture requires coordinating a
+              three-dimensional form with its deployed panel structure and
+              planar fabrication pattern. We present ModuFold, an authoring
+              environment that connects these representations through a shared
+              semantic design model. Makers compose parameterized architectural
+              modules using familiar 3D interactions, while supported edits in
+              the conventional modeling, deployed kirigami, and template views
+              update the same underlying design. A Rhino-based geometry engine
+              converts supported compositions into panels, hinges, openings,
+              and an A4 cut-and-fold pattern. By preserving module identities
+              and parameters across this process, ModuFold supports a
+              continuous workflow from architectural construction to physical
+              fabrication.
+            </p>
+          </section>
+        </div>
 
         <p className="publication">
           <strong>
