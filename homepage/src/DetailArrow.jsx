@@ -3,6 +3,9 @@ import { useLayoutEffect, useRef, useState } from 'react';
 const CORNER = 10;
 const HEAD = 6;
 const RULE = 7;
+// Length of one side of the arrowhead, and of a rounded corner per unit of size.
+const BARB = HEAD * Math.SQRT2;
+const CORNER_LENGTH = 1.6232;
 // How much of the upright each part covers.
 const REACH = 0.75;
 
@@ -10,7 +13,8 @@ const REACH = 0.75;
 // living with the thing it touches: the tail scrolls with the publication and
 // the head stays with the panel. Scripts run a frame behind scrolling, so a
 // single path would slip at one end. The parts overlap along the upright,
-// where a late redraw cannot be seen.
+// where a late redraw cannot be seen. Each part knows how far along the whole
+// arrow it starts (`from`), so both draw towards the same moving tip.
 function connect(part, source, target, origin) {
   const point = (x, y) => `${x - origin.left} ${y - origin.top}`;
 
@@ -20,6 +24,8 @@ function connect(part, source, target, origin) {
     const x = source.left + 32;
     const end = target.top - 6;
     return {
+      from: 0,
+      length: end - source.bottom,
       line: `M${point(x, source.bottom)}L${point(x, end)}`,
       head: `M${point(x - HEAD, end - HEAD)}L${point(x, end)}L${point(x + HEAD, end - HEAD)}`,
     };
@@ -35,9 +41,14 @@ function connect(part, source, target, origin) {
   const corner = Math.min(CORNER, Math.abs(rise) / 2);
   const turn = Math.sign(rise) * corner;
   const upright = rise - 2 * turn;
+  const beforeUpright = middle - corner - startX + corner * CORNER_LENGTH;
+  const afterUpright = corner * CORNER_LENGTH + endX - middle - corner;
+  const length = beforeUpright + Math.abs(upright) + afterUpright;
 
   if (part === 'tail') {
     return {
+      from: 0,
+      length,
       line:
         `M${point(startX, startY)}L${point(middle - corner, startY)}` +
         `Q${point(middle, startY)} ${point(middle, startY + turn)}` +
@@ -45,6 +56,8 @@ function connect(part, source, target, origin) {
     };
   }
   return {
+    from: beforeUpright + Math.abs(upright) * (1 - REACH),
+    length,
     line:
       `M${point(middle, endY - turn - upright * REACH)}L${point(middle, endY - turn)}` +
       `Q${point(middle, endY)} ${point(middle + corner, endY)}L${point(endX, endY)}`,
@@ -83,10 +96,15 @@ function DetailArrow({ part, sourceRef, targetRef }) {
   }, [part, sourceRef, targetRef]);
 
   return (
-    <svg ref={svgRef} className={`detail-arrow detail-arrow-${part}`} aria-hidden="true">
+    <svg
+      ref={svgRef}
+      className={`detail-arrow detail-arrow-${part}`}
+      style={paths && { '--from': paths.from, '--length': paths.length, '--barb': BARB }}
+      aria-hidden="true"
+    >
       {paths && (
         <>
-          <path className="detail-arrow-line" d={paths.line} pathLength="1" />
+          <path className="detail-arrow-line" d={paths.line} />
           {paths.head && <path className="detail-arrow-point" d={paths.head} />}
         </>
       )}

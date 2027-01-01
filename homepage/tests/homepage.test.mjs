@@ -116,7 +116,7 @@ test('ModuFold opens a details panel with its figure, abstract and links', async
 
   assert.ok(start > 0);
   assert.match(entry, /aria-expanded=\{showModuFold\}/);
-  assert.match(entry, /hidden=\{!showModuFold\}/);
+  assert.match(entry, /hidden=\{!panelPresent\}/);
   assert.match(entry, /src=\{modufoldImage\}/);
   assert.match(entry, /Designing origamic architecture requires coordinating a three-dimensional form/);
   assert.equal(entry.match(/href="\/modufold\/" target="_blank"/g)?.length, 2, 'the figure and [try it] open a new tab');
@@ -139,7 +139,15 @@ test('the selected publication is outlined and joined to its details by an arrow
   assert.doesNotMatch(panel, /<DetailArrow part="tail"/);
   assert.match(app, /<DetailArrow part="tail"/);
   assert.ok(app.indexOf('<DetailArrow') > app.indexOf('ref={headingRef}'), 'a direct link to #modufold needs the heading first');
-  assert.match(appCss, /\.publication-toggle\[aria-expanded='true'\]\s*\{[^}]*border-color:\s*#000/);
+  assert.match(appCss, /\.publication-toggle\s*\{[^}]*border:[^;]*var\(--open\)[^}]*border-radius/);
+});
+
+test('opening and closing the details run on one reversible number', () => {
+  assert.match(appCss, /@property --open/);
+  assert.match(appCss, /\.publications\s*\{[^}]*transition:\s*--open/);
+  assert.doesNotMatch(appCss, /@keyframes/, 'separate animations stutter where they meet and cannot reverse');
+  assert.match(appCss, /prefers-reduced-motion: reduce\)\s*\{[^}]*\.publications[^}]*transition:\s*none/);
+  assert.match(app, /inert=\{!showModuFold\}/, 'a closing panel cannot be used');
 });
 
 test('links that leave the homepage open in a new tab', () => {

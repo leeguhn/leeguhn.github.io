@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './App.css';
 import DetailArrow from './DetailArrow.jsx';
 import modufoldImage from './assets/modufold.png';
@@ -10,6 +10,10 @@ function App() {
     () => window.location.hash === MODUFOLD_HASH,
   );
 
+  // The panel stays on the page while it animates closed.
+  const [panelPresent, setPanelPresent] = useState(showModuFold);
+
+  const publicationsRef = useRef(null);
   const selectedRef = useRef(null);
   const headingRef = useRef(null);
 
@@ -22,7 +26,21 @@ function App() {
       pathname + search + (showModuFold ? '' : MODUFOLD_HASH),
     );
     setShowModuFold(!showModuFold);
+    setPanelPresent(true);
   };
+
+  useEffect(() => {
+    if (showModuFold) return undefined;
+    let reopened = false;
+    // With reduced motion there is nothing to wait for.
+    const closing = publicationsRef.current.getAnimations();
+    Promise.allSettled(closing.map((animation) => animation.finished)).then(() => {
+      if (!reopened) setPanelPresent(false);
+    });
+    return () => {
+      reopened = true;
+    };
+  }, [showModuFold]);
 
   return (
     <main className="profile">
@@ -61,7 +79,11 @@ function App() {
         <a href="mailto:leeguhn@kaist.ac.kr">leeguhn@kaist.ac.kr</a>
       </p>
 
-      <section className="publications" aria-labelledby="publications-heading">
+      <section
+        ref={publicationsRef}
+        className={showModuFold ? 'publications showing-detail' : 'publications'}
+        aria-labelledby="publications-heading"
+      >
         <h2 id="publications-heading">Publications</h2>
 
         <button
@@ -84,7 +106,12 @@ function App() {
           </span>
         </button>
 
-        <div id="modufold-detail" className="detail" hidden={!showModuFold}>
+        <div
+          id="modufold-detail"
+          className="detail"
+          hidden={!panelPresent}
+          inert={!showModuFold}
+        >
           <section className="detail-content" aria-labelledby="modufold-heading">
             <h2 id="modufold-heading" ref={headingRef}>
               ModuFold
@@ -121,14 +148,14 @@ function App() {
               fabrication.
             </p>
 
-            {showModuFold && (
+            {panelPresent && (
               <DetailArrow part="head" sourceRef={selectedRef} targetRef={headingRef} />
             )}
           </section>
         </div>
 
         {/* Both parts come after the heading, which they measure on mounting. */}
-        {showModuFold && (
+        {panelPresent && (
           <DetailArrow part="tail" sourceRef={selectedRef} targetRef={headingRef} />
         )}
 

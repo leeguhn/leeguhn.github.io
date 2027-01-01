@@ -69,13 +69,32 @@
   }
 }
 
+/* One number, 0 closed to 1 open, draws the outline, the arrow and the details.
+   Closing runs it backwards, from wherever it is. */
+@property --open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.publications {
+  --open: 0;
+  transition: --open 400ms cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+.publications.showing-detail {
+  --open: 1;
+  transition-duration: 550ms;
+}
+
 /* The border is always there, so selecting a publication moves nothing. */
 .publication-toggle {
   display: block;
   width: calc(100% + 28px);
   margin: -10px -14px 10px;
   padding: 8px 12px;
-  border: 2px solid transparent;
+  border: 2px solid rgb(0 0 0 / clamp(0, var(--open) * 6, 1));
+  border-radius: 10px;
   background: none;
   color: inherit;
   font: inherit;
@@ -92,10 +111,6 @@
   margin-bottom: 0;
 }
 
-.publication-toggle[aria-expanded='true'] {
-  border-color: #000;
-}
-
 .detail-arrow {
   position: absolute;
   inset: 0;
@@ -108,35 +123,26 @@
   stroke-width: 2;
 }
 
+/* How far the tip has come, counting the arrowhead as the last stretch. */
+.detail-arrow path {
+  --tip: calc(var(--open) * (var(--length) + var(--barb)));
+}
+
 .detail-arrow-line {
-  stroke-dasharray: 1;
-  animation: draw-arrow 150ms linear;
+  stroke-dasharray: calc(max(0, var(--tip) - var(--from)) * 1px) 99999px;
 }
 
-.detail-arrow-head .detail-arrow-line {
-  animation-delay: 150ms;
-  animation-fill-mode: backwards;
-}
-
+/* The arrowhead opens from its point outwards. */
 .detail-arrow-point {
-  animation: show-arrow-point 300ms step-end;
-}
-
-@keyframes draw-arrow {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes show-arrow-point {
-  from {
-    opacity: 0;
-  }
+  --side: max(0, var(--tip) - var(--length));
+  stroke-dasharray: calc(var(--side) * 2px) 99999px;
+  stroke-dashoffset: calc((var(--side) - var(--barb)) * 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .detail-arrow path {
-    animation: none;
+  .publications,
+  .publications.showing-detail {
+    transition: none;
   }
 }
 
@@ -151,6 +157,11 @@
 
 .detail-content {
   position: relative;
+}
+
+/* The details arrive with the arrow. */
+.detail-content > :not(svg) {
+  opacity: clamp(0, (var(--open) - 0.4) / 0.6, 1);
 }
 
 .detail img {
