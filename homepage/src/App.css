@@ -110,11 +110,16 @@
 
 .detail-arrow-line {
   stroke-dasharray: 1;
-  animation: draw-arrow 300ms ease-out;
+  animation: draw-arrow 150ms linear;
 }
 
-.detail-arrow-head {
-  animation: show-arrow-head 300ms step-end;
+.detail-arrow-head .detail-arrow-line {
+  animation-delay: 150ms;
+  animation-fill-mode: backwards;
+}
+
+.detail-arrow-point {
+  animation: show-arrow-point 300ms step-end;
 }
 
 @keyframes draw-arrow {
@@ -123,7 +128,7 @@
   }
 }
 
-@keyframes show-arrow-head {
+@keyframes show-arrow-point {
   from {
     opacity: 0;
   }
@@ -142,6 +147,10 @@
 
 .detail {
   margin: 48px 0 40px;
+}
+
+.detail-content {
+  position: relative;
 }
 
 .detail img {

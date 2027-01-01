@@ -120,12 +120,16 @@ function App() {
               continuous workflow from architectural construction to physical
               fabrication.
             </p>
+
+            {showModuFold && (
+              <DetailArrow part="head" sourceRef={selectedRef} targetRef={headingRef} />
+            )}
           </section>
         </div>
 
-        {/* After the panel: it measures the heading as soon as it mounts. */}
+        {/* Both parts come after the heading, which they measure on mounting. */}
         {showModuFold && (
-          <DetailArrow sourceRef={selectedRef} targetRef={headingRef} />
+          <DetailArrow part="tail" sourceRef={selectedRef} targetRef={headingRef} />
         )}
 
         <p className="publication">

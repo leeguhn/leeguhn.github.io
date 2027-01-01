@@ -134,7 +134,10 @@ test('the ModuFold editor is deployed at /modufold/', async () => {
 });
 
 test('the selected publication is outlined and joined to its details by an arrow', () => {
-  assert.match(app, /\{showModuFold && \(\s*<DetailArrow sourceRef=\{selectedRef\} targetRef=\{headingRef\} \/>/);
+  const panel = app.slice(app.indexOf('className="detail-content"'), app.indexOf('</section>', app.indexOf('className="detail-content"')));
+  assert.match(panel, /<DetailArrow part="head"/, 'the arrowhead stays with the panel while scrolling');
+  assert.doesNotMatch(panel, /<DetailArrow part="tail"/);
+  assert.match(app, /<DetailArrow part="tail"/);
   assert.ok(app.indexOf('<DetailArrow') > app.indexOf('ref={headingRef}'), 'a direct link to #modufold needs the heading first');
   assert.match(appCss, /\.publication-toggle\[aria-expanded='true'\]\s*\{[^}]*border-color:\s*#000/);
 });
