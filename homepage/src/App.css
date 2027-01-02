@@ -77,6 +77,13 @@
   initial-value: 0;
 }
 
+/* Strength of the preview shown on hover. */
+@property --hint {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .publications {
   --open: 0;
   transition: --open 400ms cubic-bezier(0.45, 0, 0.3, 1);
@@ -89,17 +96,30 @@
 
 /* The border is always there, so selecting a publication moves nothing. */
 .publication-toggle {
+  --hint: 0;
+  position: relative;
   display: block;
   width: calc(100% + 28px);
   margin: -10px -14px 10px;
   padding: 8px 12px;
-  border: 2px solid rgb(0 0 0 / clamp(0, var(--open) * 6, 1));
+  border: 2px solid rgb(0 0 0 / clamp(var(--hint), var(--open) * 6, 1));
   border-radius: 10px;
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: --hint 150ms ease-out;
+}
+
+.publication-toggle:focus-visible {
+  --hint: 0.35;
+}
+
+@media (hover: hover) {
+  .publication-toggle:hover {
+    --hint: 0.35;
+  }
 }
 
 .publication-toggle span.publication,
@@ -141,7 +161,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .publications,
-  .publications.showing-detail {
+  .publications.showing-detail,
+  .publication-toggle {
     transition: none;
   }
 }
@@ -192,6 +213,17 @@
     bottom: 80px;
     left: calc(var(--column) + 120px);
     margin: 0;
+  }
+
+  /* On hover the arrow starts out of the outline, where it will be drawn. */
+  .publication-toggle::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 1px);
+    left: calc(100% + 2px);
+    width: calc(var(--hint) / 0.35 * 12px);
+    height: 2px;
+    background: rgb(0 0 0 / 0.35);
   }
 
   .detail-content {

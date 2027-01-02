@@ -155,3 +155,9 @@ test('links that leave the homepage open in a new tab', () => {
   assert.equal(links.length, 6);
   for (const link of links) assert.match(link, /target="_blank" rel="noopener"/);
 });
+
+test('hovering or focusing the ModuFold entry previews its outline', () => {
+  assert.match(appCss, /@media \(hover: hover\)\s*\{\s*\.publication-toggle:hover\s*\{[^}]*--hint/);
+  assert.match(appCss, /\.publication-toggle:focus-visible\s*\{[^}]*--hint/);
+  assert.match(appCss, /border:[^;]*var\(--hint\)/);
+});
